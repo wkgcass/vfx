@@ -130,16 +130,19 @@ public class GlobalScreenUtils {
         }
         n -= 1;
         if (n == 0) {
-            enableKeys.remove(key);
-            if (enableKeys.isEmpty()) {
+            if (enableKeys.size() == 1) {
                 unregister();
             }
+            enableKeys.remove(key);
         } else {
             enableKeys.put(key, n);
         }
     }
 
-    public static void unregister() {
+    public static synchronized void unregister() {
+        if (enableKeys.isEmpty()) {
+            return;
+        }
         assert Logger.lowLevelDebug("unregister GlobalScreen");
         try {
             GlobalScreen.unregisterNativeHook();
