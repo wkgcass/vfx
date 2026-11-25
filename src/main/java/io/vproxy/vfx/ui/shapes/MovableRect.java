@@ -1,6 +1,6 @@
 package io.vproxy.vfx.ui.shapes;
 
-import io.vproxy.vfx.control.drag.DragHandler;
+import io.vproxy.vfx.control.drag.SceneDragHandler;
 import io.vproxy.vfx.entity.Rect;
 import io.vproxy.vfx.manager.font.FontManager;
 import io.vproxy.vfx.manager.font.FontUsages;
@@ -47,7 +47,7 @@ public class MovableRect extends Group {
             label.setLayoutY(now.doubleValue() + 5);
         });
 
-        var dragHandler = new DragHandler() {
+        var dragHandler = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 setLayoutX(x);
@@ -63,7 +63,7 @@ public class MovableRect extends Group {
         rect.setOnMousePressed(dragHandler);
         rect.setOnMouseDragged(dragHandler);
 
-        var resizeHandler = new DragHandler() {
+        var resizeHandler = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 if (x > 5) rect.setWidth(x);

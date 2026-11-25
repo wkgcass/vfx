@@ -3,7 +3,7 @@ package io.vproxy.vfx.ui.slider;
 import io.vproxy.vfx.animation.AnimationGraph;
 import io.vproxy.vfx.animation.AnimationGraphBuilder;
 import io.vproxy.vfx.animation.AnimationNode;
-import io.vproxy.vfx.control.drag.DragHandler;
+import io.vproxy.vfx.control.drag.SceneDragHandler;
 import io.vproxy.vfx.theme.Theme;
 import io.vproxy.vfx.ui.loading.VProgressBar;
 import io.vproxy.vfx.ui.shapes.ClickableCircle;
@@ -87,7 +87,7 @@ public class VSlider extends Pane {
         });
         bar.setLayoutX(BUTTON_RADIUS);
 
-        var dragHandler = new DragHandler() {
+        var dragHandler = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 setPercentage((x - BUTTON_RADIUS) / bar.getLength());

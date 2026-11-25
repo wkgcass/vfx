@@ -1,6 +1,6 @@
 package io.vproxy.vfx.ui.shapes;
 
-import io.vproxy.vfx.control.drag.DragHandler;
+import io.vproxy.vfx.control.drag.SceneDragHandler;
 import io.vproxy.vfx.entity.Point;
 import io.vproxy.vfx.manager.font.FontManager;
 import io.vproxy.vfx.manager.font.FontUsages;
@@ -29,7 +29,7 @@ public class MovablePoint extends Group {
         label.setLayoutX(-wh.getWidth() / 2);
         label.setLayoutY(10);
 
-        var handler = new DragHandler() {
+        var handler = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 setLayoutX(x);

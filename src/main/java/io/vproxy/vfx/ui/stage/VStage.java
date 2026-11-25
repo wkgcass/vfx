@@ -2,6 +2,7 @@ package io.vproxy.vfx.ui.stage;
 
 import io.vproxy.base.util.OS;
 import io.vproxy.vfx.control.drag.DragHandler;
+import io.vproxy.vfx.control.drag.SceneDragHandler;
 import io.vproxy.vfx.manager.font.FontManager;
 import io.vproxy.vfx.manager.font.FontUsages;
 import io.vproxy.vfx.theme.Theme;
@@ -151,7 +152,7 @@ public class VStage {
 
         rootContent.getContentPane().getChildren().add(title);
 
-        var resizeHandler = new DragHandler() {
+        var resizeHandler = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 if (x < 256) {

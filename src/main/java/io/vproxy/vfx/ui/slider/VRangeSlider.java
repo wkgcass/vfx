@@ -3,7 +3,7 @@ package io.vproxy.vfx.ui.slider;
 import io.vproxy.vfx.animation.AnimationGraph;
 import io.vproxy.vfx.animation.AnimationGraphBuilder;
 import io.vproxy.vfx.animation.AnimationNode;
-import io.vproxy.vfx.control.drag.DragHandler;
+import io.vproxy.vfx.control.drag.SceneDragHandler;
 import io.vproxy.vfx.theme.Theme;
 import io.vproxy.vfx.ui.shapes.ClickableCircle;
 import io.vproxy.vfx.ui.shapes.VLine;
@@ -113,7 +113,7 @@ public class VRangeSlider extends Pane {
         buttonMax.layoutXProperty().addListener(ob -> updateLabels());
         updateLabels();
 
-        var dragMin = new DragHandler() {
+        var dragMin = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 setMinPercentage((x - BUTTON_RADIUS) / (length - BUTTON_RADIUS * 2));
@@ -162,7 +162,7 @@ public class VRangeSlider extends Pane {
             buttonMin.setOnMouseDragged(dragMin);
         }
 
-        var dragMax = new DragHandler() {
+        var dragMax = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 setMaxPercentage((x - BUTTON_RADIUS) / (length - BUTTON_RADIUS * 2));

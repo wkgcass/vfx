@@ -3,7 +3,7 @@ package io.vproxy.vfx.control.scroll;
 import io.vproxy.vfx.animation.AnimationGraph;
 import io.vproxy.vfx.animation.AnimationGraphBuilder;
 import io.vproxy.vfx.animation.AnimationNode;
-import io.vproxy.vfx.control.drag.DragHandler;
+import io.vproxy.vfx.control.drag.SceneDragHandler;
 import io.vproxy.vfx.util.FXUtils;
 import io.vproxy.vfx.util.algebradata.DoubleData;
 import javafx.beans.property.DoubleProperty;
@@ -63,7 +63,7 @@ public class VScrollPane implements NodeWithVScrollPane {
             }
             e.consume();
         });
-        var dragScrollHandler = new DragHandler() {
+        var dragScrollHandler = new SceneDragHandler() {
             @Override
             protected void set(double x, double y) {
                 setHpos(x);
