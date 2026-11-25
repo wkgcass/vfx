@@ -250,7 +250,7 @@ public class AnimationGraph<T extends AlgebraData<T>> {
 
     private class Animation extends AnimationTimer {
         long beginTs = 0;
-        long lastOverflow = 0;
+        boolean firstPulse = true;
         Callback<Void, Exception> cb;
 
         private boolean isReverting = false;
@@ -263,9 +263,9 @@ public class AnimationGraph<T extends AlgebraData<T>> {
 
         @Override
         public void handle(long now) {
-            if (beginTs == 0) {
+            if (firstPulse) {
                 beginTs = now;
-                return;
+                firstPulse = false;
             }
             if (isReverting) {
                 if (revertBeginTime == 0) {
@@ -279,7 +279,6 @@ public class AnimationGraph<T extends AlgebraData<T>> {
                 }
                 currentEdge = iterator.next();
                 stateTransferBeginCallback.animationStateTransferBegin(currentEdge.from, currentEdge.to);
-                beginTs = now - lastOverflow;
             }
             T data;
             var currentEdge0 = currentEdge;
@@ -287,7 +286,8 @@ public class AnimationGraph<T extends AlgebraData<T>> {
                 var delta = (now - beginTs) / 1_000_000;
                 if (delta >= currentEdge.durationMillis) {
                     data = currentEdge.to.value;
-                    lastOverflow = delta - currentEdge.durationMillis;
+                    // Keep the next edge on the same nanosecond timeline, including late pulses.
+                    beginTs += currentEdge.durationMillis * 1_000_000L;
                     currentNode = currentEdge.to;
                     currentEdge = null;
                     currentNode.stateTransferFinish.animationStateTransferFinish(currentEdge0.from, currentEdge0.to);
