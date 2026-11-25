@@ -105,6 +105,19 @@ public class VStage {
         var movingPane = new Pane();
         movingPane.setPrefHeight(TITLE_BAR_HEIGHT);
         var moveWindowHandler = new DragHandler() {
+            private boolean compositorMove;
+
+            @Override
+            protected void pressed(javafx.scene.input.MouseEvent event) {
+                compositorMove = !maximized && event.isPrimaryButtonDown() && FXUtils.startWindowMove(stage);
+                if (!compositorMove) super.pressed(event);
+            }
+
+            @Override
+            protected void dragged(javafx.scene.input.MouseEvent event) {
+                if (!compositorMove) super.dragged(event);
+            }
+
             @Override
             protected void set(double x, double y) {
                 if (maximized) {

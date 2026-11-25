@@ -54,6 +54,27 @@ public class FXUtils {
         }
     }
 
+    private static class WindowMove {
+        static final java.lang.reflect.Method method = find();
+        private static java.lang.reflect.Method find() {
+            if (!isPrismGodot()) return null;
+            try {
+                return Class.forName("javafx.application.GodotRuntime").getMethod("startWindowMove", Stage.class);
+            } catch (ClassNotFoundException | NoSuchMethodException absent) {
+                return null;
+            }
+        }
+    }
+
+    public static boolean startWindowMove(Stage stage) {
+        if (WindowMove.method == null) return false;
+        try {
+            return (boolean) WindowMove.method.invoke(null, stage);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException("Cannot request the native window move", ex);
+        }
+    }
+
     public static void generalInitialization(String[] args) {
         // `args` not used for now ...
 
